@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="EdgeAI Intelligence Platform - Image classification and edge AI performance benchmarking using MobileNetV2 and ExecuTorch.">
+
+    <meta name="theme-color" content="#f4f6fb">
+
+    <title>EdgeAI | Intelligence Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Edge<span>AI</span></div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            System Online
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <p class="eyebrow">EDGE AI INTELLIGENCE PLATFORM</p>
+
+            <h1>
+                Image Intelligence,
+                <span>Powered by AI.</span>
+            </h1>
+
+            <p class="subtitle">
+                Upload an image to perform object classification
+                using MobileNetV2 and the ExecuTorch runtime.
+            </p>
+        </section>
+
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-grid" aria-label="Dashboard statistics">
+
+            <div class="stat-card">
+                <p>Total Predictions</p>
+                <h2 id="totalPredictions">0</h2>
+                <span>Images analysed</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Confidence</p>
+                <h2 id="averageConfidence">0%</h2>
+                <span>Model confidence</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Classes Detected</p>
+                <h2 id="classesDetected">0</h2>
+                <span>Unique object classes</span>
+            </div>
+
+        </section>
+
+
+        <!-- Main Workspace -->
+        <section class="workspace">
+
+            <!-- Image Analysis -->
+            <section class="panel upload-panel">
+
+                <div class="section-heading">
+                    <h2>Image Analysis</h2>
+                    <span class="tag">MobileNetV2</span>
+                </div>
+
+                <!-- Image Upload -->
+                <label for="image" class="upload-area" id="uploadArea">
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Upload an image</h3>
+
+                    <p>Click here to browse your files</p>
+
+                    <span>JPG, JPEG or PNG</span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="image"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    hidden
+                >
+
+                <!-- Image Preview -->
+                <div class="preview-container" id="previewContainer">
+
+                    <img
+                        id="preview"
+                        alt="Selected image preview"
+                    >
+
+                    <button
+                        type="button"
+                        class="remove-btn"
+                        onclick="removeImage()"
+                    >
+                        Remove image
+                    </button>
+
+                </div>
+
+                <!-- Prediction Button -->
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="predictBtn"
+                    onclick="predict()"
+                >
+                    Run AI Prediction
+                </button>
+
+                <!-- Prediction Results -->
+                <div
+                    id="result"
+                    class="result-box"
+                    aria-live="polite"
+                >
+                    <p>Select an image to begin analysis.</p>
+                </div>
+
+            </section>
+
+
+            <!-- Model Performance -->
+            <section class="panel performance-panel">
+
+                <div class="section-heading">
+                    <h2>Model Performance</h2>
+                    <span class="tag">Benchmark</span>
+                </div>
+
+                <p class="description">
+                    Compare standard PyTorch inference with
+                    optimized ExecuTorch inference.
+                </p>
+
+                <!-- Framework Information -->
+                <div class="benchmark-info">
+
+                    <div>
+                        <span>Framework</span>
+                        <strong>PyTorch</strong>
+                    </div>
+
+                    <div>
+                        <span>Optimized Runtime</span>
+                        <strong>ExecuTorch + XNNPACK</strong>
+                    </div>
+
+                </div>
+
+                <!-- Benchmark Button -->
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="benchmarkBtn"
+                    onclick="comparePerformance()"
+                >
+                    Compare Performance
+                </button>
+
+                <!-- Benchmark Results -->
+                <div
+                    id="benchmarkResult"
+                    class="benchmark-result"
+                    aria-live="polite"
+                >
+                    <p>Benchmark results will appear here.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Prediction History -->
+        <section class="panel history-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Prediction History</h2>
+
+                    <p class="description">
+                        Your recent image analysis records
+                    </p>
+                </div>
+
+                <div class="history-actions">
+
+                    <span class="tag">SQLite Database</span>
+
+                    <button
+                        type="button"
+                        class="clear-history-btn"
+                        id="clearHistoryBtn"
+                        onclick="clearHistory()"
+                    >
+                        Clear All
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="history" aria-live="polite">
+                Loading history...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            EdgeAI Intelligence Platform
+            · Powered by ExecuTorch
+        </p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
